@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 2026-12-18 | T1 : route `POST /reserver` (lecture du formulaire, INSERT préparé avec `statut = 'confirmee'`, `montant = 0`, `date_reservation` = date du jour reçue, message de succès) | 5c81e30  | Réservation valide « Rakoto », classique, 20 couverts, du 2026-04-10 au 2026-04-10 : enregistrée et affichée dans la liste | Relecture ETU005024  :à surveiller : `(int)` transforme « abc » en 0, R1 doit refuser avant l'INSERT.  |
 | 2026-12-18 | T2 : R1 et R2 dans `src/Validation.php`, branchement de R1 → R2 → R3 → R4 avant l'INSERT | 735525f | N1-01 à N1-24 | ETU005024  |
-| | | | | |
+| 2026-12-18 | T4 : je teste le code de ETU5024 (R3 et R4). Je réponds aux questions du niveau 1. | e3efb50 | N1-15 à N1-24 : tous corrects | Relecture ETU005023|
 
 ## Difficultés rencontrées
 
