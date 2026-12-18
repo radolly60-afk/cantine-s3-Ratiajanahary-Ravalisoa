@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Annulation;
 use App\Database;
+use App\Prix;
 use App\ReservationService;
 use App\Validation;
 
@@ -59,10 +60,16 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    // 3. Enregistrer la réservation
+    // 3. Calculer le montant (R5, R6, R7)
+    $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+    $stmt->execute([':code' => $menu]);
+    $prixMenu = (int) $stmt->fetchColumn();
+    $montant = Prix::calculer($prixMenu, (int) $couverts, $dateDebut, $dateFin, $dateJour)['montant'];
+
+    // 4. Enregistrer la réservation
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-         VALUES (:client, :menu, :couverts, :debut, :fin, 0, :statut, :date_reservation)'
+         VALUES (:client, :menu, :couverts, :debut, :fin, :montant, :statut, :date_reservation)'
     );
     $stmt->execute([
         ':client'           => $client,
@@ -70,6 +77,7 @@ Flight::route('POST /reserver', function () {
         ':couverts'         => (int) $couverts,
         ':debut'            => $dateDebut,
         ':fin'              => $dateFin,
+        ':montant'          => $montant,
         ':statut'           => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
@@ -79,7 +87,7 @@ Flight::route('POST /reserver', function () {
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message'      => "Réservation n° $id enregistrée.",
+        'message'      => "Réservation n° $id enregistrée : montant " . number_format($montant, 0, ',', ' ') . ' Ar.',
         'type'         => 'succes',
         'saisie'       => [],
         'dateJour'     => $dateJour,
