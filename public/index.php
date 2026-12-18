@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\ReservationService;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -37,6 +39,26 @@ Flight::route('POST /reserver', function () {
 
     $pdo = Database::connexion();
 
+    // 2. Contrôles dans l'ordre R1, R2, R3, R4 : le premier refus s'affiche seul
+    $erreur = Validation::verifierR1($pdo, $client, $couverts, $menu)
+        ?? Validation::verifierR2($dateDebut, $dateFin)
+        ?? ReservationService::verifierR3($dateDebut, $dateJour)
+        ?? ReservationService::verifierR4($pdo, $dateDebut, $dateFin, (int) $couverts);
+
+    if ($erreur !== null) {
+        // Refus : rien n'est enregistré, on garde la saisie
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message'      => $erreur,
+            'type'         => 'erreur',
+            'saisie'       => $donnees,
+            'dateJour'     => $dateJour,
+        ]);
+        return;
+    }
+
+    // 3. Enregistrer la réservation
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
          VALUES (:client, :menu, :couverts, :debut, :fin, 0, :statut, :date_reservation)'
