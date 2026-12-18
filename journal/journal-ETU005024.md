@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 2026-12-18 | T3 : disponibilite R3/R4 (fonction couverts reserves/jour + controles) | 24452eb | Verification logique (donnees seed) : N1-15 a N1-24 (R3/R4). | ETU005023 |
 | 2026-12-18 | T5 : calcul du montant R5/R6/R7 (fonction Prix) | 667cda4 | Verification logique (donnees seed) : N2-01 a N2-09 (R5/R6/R7). | ETU005023 |
-| 2026-12-18 | T4 : jeux d'essai niveau 1 — test du T1/T2 de ETU005023 (R1/R2) | (a renseigner apres commit) | N1-01 a N1-14 : 14/14 OK (R1/R2 refuses, N1-09 et N1-14 acceptes, rien enregistre sur refus). | ETU005023 a teste mon T3 : N1-15 a N1-24. |
+| 2026-12-18 | T4 : jeux d'essai niveau 1 — test du T1/T2 de ETU005023 (R1/R2) | 11bdce9 | N1-01 a N1-14 : 14/14 OK (R1/R2 refuses, N1-09 et N1-14 acceptes, rien enregistre sur refus). | ETU005023 a teste mon T3 : N1-15 a N1-24. |
 
 ## Difficultes rencontrees
 
