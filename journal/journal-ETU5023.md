@@ -4,7 +4,7 @@
 
 - **Nom et prénom** : RAVALISOA Dolly Tsiaro
 - **Numéro d'étudiant** : ETU5023
-- **Rôle dans le binôme** : A ou B
+- **Rôle dans le binôme** : A 
 - **Dépôt** : https://github.com/radolly60-afk/cantine-s3-Ratiajanahary-Ravalisoa.git
 - **Binôme** : ETU5024
 
