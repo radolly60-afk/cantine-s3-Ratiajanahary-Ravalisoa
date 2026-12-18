@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
 use App\ReservationService;
 use App\Validation;
@@ -80,6 +81,23 @@ Flight::route('POST /reserver', function () {
         'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
         'message'      => "Réservation n° $id enregistrée.",
         'type'         => 'succes',
+        'saisie'       => [],
+        'dateJour'     => $dateJour,
+    ]);
+});
+
+// T6 : annulation (R8)
+Flight::route('POST /annuler/@id', function (string $id) {
+    $dateJour = Flight::request()->data->getData()['date_jour'] ?? '';
+
+    $pdo = Database::connexion();
+    [$message, $type] = Annulation::annuler($pdo, $id, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message'      => $message,
+        'type'         => $type,
         'saisie'       => [],
         'dateJour'     => $dateJour,
     ]);
