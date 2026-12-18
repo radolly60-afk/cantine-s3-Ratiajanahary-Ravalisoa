@@ -14,13 +14,14 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 | T1 : route `POST /reserver` (lecture du formulaire, INSERT préparé avec `statut = 'confirmee'`, `montant = 0`, `date_reservation` = date du jour reçue, message de succès) | 5c81e30  | Réservation valide « Rakoto », classique, 20 couverts, du 2026-04-10 au 2026-04-10 : enregistrée et affichée dans la liste | Relecture ETU5024  :à surveiller : `(int)` transforme « abc » en 0, R1 doit refuser avant l'INSERT.  |
-| | | | | |
+| 2026-12-18 | T1 : route `POST /reserver` (lecture du formulaire, INSERT préparé avec `statut = 'confirmee'`, `montant = 0`, `date_reservation` = date du jour reçue, message de succès) | 5c81e30  | Réservation valide « Rakoto », classique, 20 couverts, du 2026-04-10 au 2026-04-10 : enregistrée et affichée dans la liste | Relecture ETU005024  :à surveiller : `(int)` transforme « abc » en 0, R1 doit refuser avant l'INSERT.  |
+| 2026-12-18 | T2 : R1 et R2 dans `src/Validation.php`, branchement de R1 → R2 → R3 → R4 avant l'INSERT | 735525f | N1-01 à N1-24 | ETU005024  |
 | | | | | |
 
 ## Difficultés rencontrées
 
 - **T1** : l'INSERT était écrit en dehors de la route `POST /reserver`, donc les variables du formulaire n'existaient pas. Solution : le mettre à l'intérieur de la route.
+- **T2** : R3 et R4 (T3) existaient mais n'étaient pas appelés dans la route. Solution : les appeler après R1 et R2 ; R2 d'abord, sinon une date fausse fait planter R3.
 
 ## Apprentissages
 

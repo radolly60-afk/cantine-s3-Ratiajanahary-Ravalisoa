@@ -20,3 +20,10 @@ Une ligne par demande.
 
 - Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
 - Une partie de mon code que je sais expliquer sans l'aide de l'IA :
+
+
+
+
+
+
+
