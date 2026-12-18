@@ -80,7 +80,25 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+**Où est chaque règle ?**
+
+| Règle | Fichier |
+|---|---|
+| R1, R2 | `src/Validation.php` |
+| R3, R4 | `src/ReservationService.php` |
+| R5, R6, R7 | `src/Prix.php` |
+| R8 | `src/Annulation.php` |
+| Routes | `public/index.php` |
+
+**Pourquoi ?**
+- Un fichier par tâche. Comme ça, on a moins de conflits Git.
+- Les routes sont courtes. Elles appellent les règles.
+- Chaque règle renvoie `null` si c'est bon. Sinon, elle renvoie le message d'erreur.
+
+**Difficultés**
+- Le code de l'INSERT était hors de la route. On l'a mis dans la route.
+- R3 et R4 n'étaient pas appelés dans la route. On les a ajoutés après R1 et R2.
+- Le prix était calculé, mais pas enregistré (montant = 0). On a appelé `Prix::calculer` avant l'INSERT.
 
 ---
 
@@ -94,6 +112,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule ne sont pas exacts. En PHP, `0.1 + 0.2 == 0.3` donne `false`. L'ordinateur garde 0.30000000000000004. Avec des entiers, le calcul est toujours juste.
+2. Avec une suppression, on perd des informations. Exemple 1 : le montant payé. Exemple 2 : la date d'annulation et le remboursement. Avec le statut « annulee », on garde tout.
+3. Avec la date en paramètre, le test donne toujours le même résultat. On peut aussi tester une autre date, par exemple 2026-03-06 (cas N2-14).
