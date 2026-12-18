@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RAVALISOA Dolly Tsiaro | ETU5023 |radolly60-afk |
+| Étudiant B |RATIAJANAHARY Lauren Juni | ETU5024 |juni999 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public :  https://github.com/radolly60-afk/cantine-s3-Ratiajanahary-Ravalisoa.git
 
 ---
 
