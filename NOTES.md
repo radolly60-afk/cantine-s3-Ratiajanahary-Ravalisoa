@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. On peut changer le navigateur. On peut envoyer une demande sans le formulaire. Le contrôle en PHP est sûr.
+2. C'est dans `couvertsReservesLeJour` (`src/ReservationService.php`). La requête compte seulement `statut = 'confirmee'`. Sans cette règle, un jour semble plein, mais il a des places. Mme Hanta refuse des clients pour rien.
+3. Avec un ordre fixe, le résultat est toujours le même. On voit une seule erreur. Exemple : nom vide (R1) et date « 2026-02-30 » (R2). On voit seulement « R1 : ... ».
 
 ### Niveau 2
 
