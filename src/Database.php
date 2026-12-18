@@ -6,10 +6,7 @@ namespace App;
 
 use PDO;
 use RuntimeException;
-
-/**
- * Connexion à la base SQLite (fournie dans le projet de départ).
- */
+
 final class Database
 {
     public static function racine(): string
@@ -21,10 +18,7 @@ final class Database
     {
         return self::racine() . '/data/cantine.db';
     }
-
-    /**
-     * Ouvre la base existante.
-     */
+
     public static function connexion(?string $chemin = null): PDO
     {
         $chemin ??= self::cheminParDefaut();
@@ -37,11 +31,7 @@ final class Database
 
         return self::ouvrir($chemin);
     }
-
-    /**
-     * Crée une base neuve à partir de schema.sql puis seed.sql.
-     * Une base déjà présente au même chemin est remplacée.
-     */
+
     public static function creer(?string $chemin = null): PDO
     {
         $chemin ??= self::cheminParDefaut();
